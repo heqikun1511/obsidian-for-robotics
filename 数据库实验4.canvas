@@ -1,0 +1,11 @@
+{
+	"nodes":[
+		{"id":"1c13ac71cd5dad04","type":"file","file":"Pasted image 20261125223241.png","x":-240,"y":-300,"width":400,"height":340},
+		{"id":"ed778726defe1b72","type":"text","text":"![[Pasted image 20261125223337.png|204]]","x":-241,"y":40,"width":251,"height":306},
+		{"id":"7e80b92dc4c993e2","type":"text","text":"![[Pasted image 20261125223410.png]]","x":-240,"y":300,"width":250,"height":280},
+		{"id":"b58290872bee8934","type":"text","text":"![[Pasted image 20261125223430.png]]","x":-241,"y":640,"width":250,"height":260},
+		{"id":"0c7f9fc89ea0ae0e","type":"file","file":"Pasted image 20261125223450.png","x":-174,"y":1068,"width":400,"height":385},
+		{"id":"4373627a77d60dd0","type":"file","file":"Pasted image 20261125223458.png","x":-174,"y":1515,"width":400,"height":385}
+	],
+	"edges":[]
+}

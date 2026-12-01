@@ -34,8 +34,8 @@ MPC 的三个核心词：
 
 设系统希望达到参考值 $r$，传感器测得输出 $y$，误差为
 
-$$  
-e=r-y  
+$$
+e=r-y
 $$
 
 控制器根据误差产生控制量 $u$。但是控制器真正面对的不只是当前误差，还包括：
@@ -66,12 +66,12 @@ PID 主要根据当前和过去的误差控制。LQR 根据当前状态计算最
 
 离散线性状态空间模型为
 
-$$  
-x_{k+1}=Ax_k+Bu_k  
+$$
+x_{k+1}=Ax_k+Bu_k
 $$
 
-$$  
-y_k=Cx_k+Du_k  
+$$
+y_k=Cx_k+Du_k
 $$
 
 符号含义：
@@ -98,27 +98,28 @@ $$
 
 
 
-### .2 一个最简单的位置—速度模型
+### 3.2 一个最简单的位置—速度模型
 
 若状态为位置 $p$ 和速度 $v$，输入为加速度 $a$：
 
-$$  
-x_k=\begin{bmatrix}p_k\v_k\end{bmatrix},\qquad u_k=a_k  
+$$
+x_k=\begin{bmatrix}p_k\\v_k\end{bmatrix},\qquad u_k=a_k
 $$
 
 采样周期为 $T_s$，使用匀加速模型：
+
 $$
-\begin{bmatrix}1&T_s\0&1\end{bmatrix}  
-\begin{bmatrix}p_k\v_k\end{bmatrix}  
-+  
-\begin{bmatrix}\frac12T_s^2\T_s\end{bmatrix}u_k  
+\begin{bmatrix}1&T_s\\0&1\end{bmatrix}
+\begin{bmatrix}p_k\\v_k\end{bmatrix}
++
+\begin{bmatrix}\frac12T_s^2\\T_s\end{bmatrix}u_k
 $$
 
 因此
 
-  $$
-A=\begin{bmatrix}1&T_s\0&1\end{bmatrix},\qquad  
-B=\begin{bmatrix}\frac12T_s^2\T_s\end{bmatrix}  
+$$
+A=\begin{bmatrix}1&T_s\\0&1\end{bmatrix},\qquad
+B=\begin{bmatrix}\frac12T_s^2\\T_s\end{bmatrix}
 $$
 
 
@@ -126,30 +127,30 @@ $$
 
 若连续模型是
 
-$$  
-\dot{x}=A_cx+B_cu  
+$$
+\dot{x}=A_cx+B_cu
 $$
 
 最简单的前向欧拉离散化为
 
-$$  
-x_{k+1}\approx x_k+T_s(A_cx_k+B_cu_k)  
+$$
+x_{k+1}\approx x_k+T_s(A_cx_k+B_cu_k)
 $$
 
 所以
 
-$$  
-A_d=I+T_sA_c,\qquad B_d=T_sB_c  
+$$
+A_d=I+T_sA_c,\qquad B_d=T_sB_c
 $$
 
 更准确的零阶保持离散化为
 
-$$  
-A_d=e^{A_cT_s}  
+$$
+A_d=e^{A_cT_s}
 $$
 
-$$  
-B_d=\int_0^{T_s}e^{A_c\tau}B_c,d\tau  
+$$
+B_d=\int_0^{T_s}e^{A_c\tau}B_c\,d\tau
 $$
 
 工程中可以用 `scipy.signal.cont2discrete` 或 MATLAB `c2d` 计算。
@@ -160,64 +161,64 @@ $$
 
 已知当前状态 $x_k$，预测一步：
 
-$$  
-x_{k+1|k}=Ax_k+Bu_{k|k}  
+$$
+x_{k+1|k}=Ax_k+Bu_{k|k}
 $$
 
 其中 $x_{k+1|k}$ 表示“站在时刻 $k$ 对 $k+1$ 时刻的预测”。
 
 预测两步：
 
-$$  
-\begin{aligned}  
-x_{k+2|k}  
-&=Ax_{k+1|k}+Bu_{k+1|k}\  
-&=A^2x_k+ABu_{k|k}+Bu_{k+1|k}  
-\end{aligned}  
+$$
+\begin{aligned}
+x_{k+2|k}
+&=Ax_{k+1|k}+Bu_{k+1|k}\\
+&=A^2x_k+ABu_{k|k}+Bu_{k+1|k}
+\end{aligned}
 $$
 
 预测三步：
 
-$$  
-x_{k+3|k}=A^3x_k+A^2Bu_{k|k}+ABu_{k+1|k}+Bu_{k+2|k}  
+$$
+x_{k+3|k}=A^3x_k+A^2Bu_{k|k}+ABu_{k+1|k}+Bu_{k+2|k}
 $$
 
 将未来 $N$ 步状态和输入堆叠：
 
-$$  
-X=  
-\begin{bmatrix}  
-x_{k+1|k}\x_{k+2|k}\\vdots\x_{k+N|k}  
-\end{bmatrix},\qquad  
-U=  
-\begin{bmatrix}  
-u_{k|k}\u_{k+1|k}\\vdots\u_{k+N-1|k}  
-\end{bmatrix}  
+$$
+X=
+\begin{bmatrix}
+x_{k+1|k}\\x_{k+2|k}\\\vdots\\x_{k+N|k}
+\end{bmatrix},\qquad
+U=
+\begin{bmatrix}
+u_{k|k}\\u_{k+1|k}\\\vdots\\u_{k+N-1|k}
+\end{bmatrix}
 $$
 
 可写成紧凑形式：
 
-$$  
-X=\mathcal A x_k+\mathcal B U  
+$$
+X=\mathcal A x_k+\mathcal B U
 $$
 
 其中
 
-$$  
-\mathcal A=  
-\begin{bmatrix}  
-A\A^2\\vdots\A^N  
-\end{bmatrix}  
+$$
+\mathcal A=
+\begin{bmatrix}
+A\\A^2\\\vdots\\A^N
+\end{bmatrix}
 $$
 
-$$  
-\mathcal B=  
-\begin{bmatrix}  
-B&0&\cdots&0\  
-AB&B&\cdots&0\  
-\vdots&\vdots&\ddots&\vdots\  
-A^{N-1}B&A^{N-2}B&\cdots&B  
-\end{bmatrix}  
+$$
+\mathcal B=
+\begin{bmatrix}
+B&0&\cdots&0\\
+AB&B&\cdots&0\\
+\vdots&\vdots&\ddots&\vdots\\
+A^{N-1}B&A^{N-2}B&\cdots&B
+\end{bmatrix}
 $$
 
 这两个矩阵把“未来状态”完全表示成“当前状态 + 未来控制序列”。这一步是线性 MPC 的核心。
@@ -231,8 +232,8 @@ $$
 
 $N_p$ 表示向未来预测多少个采样点。若 $T_s=0.02\text{ s}$，$N_p=20$，则预测未来
 
-$$  
-T_{preview}=N_pT_s=0.4\text{ s}  
+$$
+T_{preview}=N_pT_s=0.4\text{ s}
 $$
 
 预测时间太短，控制器看不见较远的后果；太长则变量增多、计算变慢，而且远期预测受模型误差影响更大。
@@ -241,8 +242,8 @@ $$
 
 $N_c$ 表示允许独立优化多少步控制量，通常 $N_c\le N_p$。超过 $N_c$ 后可令输入保持不变：
 
-$$  
-u_{k+N_c|k}=u_{k+N_c-1|k}  
+$$
+u_{k+N_c|k}=u_{k+N_c-1|k}
 $$
 
 缩短控制时域可以减少优化变量，但自由度也会降低。初学时可直接令 $N_c=N_p$。
@@ -255,19 +256,19 @@ $$
 
 最常用的二次型目标函数为
 
-$$  
-J=\sum_{i=0}^{N-1}  
-\left(  
-|x_{k+i|k}-x^{ref}_{k+i}|_Q^2+  
-|u_{k+i|k}-u^{ref}_{k+i}|_R^2  
-\right)  
-+|x_{k+N|k}-x^{ref}_{k+N}|_P^2  
+$$
+J=\sum_{i=0}^{N-1}
+\left(
+|x_{k+i|k}-x^{ref}_{k+i}|_Q^2+
+|u_{k+i|k}-u^{ref}_{k+i}|_R^2
+\right)
++|x_{k+N|k}-x^{ref}_{k+N}|_P^2
 $$
 
 其中
 
-$$  
-|z|_Q^2=z^TQz  
+$$
+|z|_Q^2=z^TQz
 $$
 
 - $Q\succeq0$：状态误差权重；
@@ -298,14 +299,14 @@ $$
 
 真实执行器不适合频繁突变，常加入
 
-$$  
-\Delta u_k=u_k-u_{k-1}  
+$$
+\Delta u_k=u_k-u_{k-1}
 $$
 
 以及
 
-$$  
-J_{\Delta u}=\sum_{i=0}^{N-1}|\Delta u_{k+i|k}|_S^2  
+$$
+J_{\Delta u}=\sum_{i=0}^{N-1}|\Delta u_{k+i|k}|_S^2
 $$
 
 增大 $S$ 会让控制命令更平滑，但也会减慢响应。
@@ -314,9 +315,9 @@ $$
 
 若只关心输出而不是所有状态，可以写成
 
-$$  
-J=\sum_{i=1}^{N}|y_{k+i|k}-r_{k+i}|_{Q_y}^2  
-+\sum_{i=0}^{N-1}|u_{k+i|k}|_R^2  
+$$
+J=\sum_{i=1}^{N}|y_{k+i|k}-r_{k+i}|_{Q_y}^2
++\sum_{i=0}^{N-1}|u_{k+i|k}|_R^2
 $$
 
 由于 $y=Cx+Du$，仍可转换为关于 $U$ 的优化问题。
@@ -327,54 +328,54 @@ $$
 
 把参考轨迹堆叠成 $X_{ref}$，并定义块对角矩阵
 
-$$  
-\bar Q=\operatorname{diag}(Q,Q,\ldots,Q,P)  
+$$
+\bar Q=\operatorname{diag}(Q,Q,\ldots,Q,P)
 $$
 
-$$  
-\bar R=\operatorname{diag}(R,R,\ldots,R)  
+$$
+\bar R=\operatorname{diag}(R,R,\ldots,R)
 $$
 
 代价函数可写成
 
-$$  
-J=(X-X_{ref})^T\bar Q(X-X_{ref})+U^T\bar R U  
+$$
+J=(X-X_{ref})^T\bar Q(X-X_{ref})+U^T\bar R U
 $$
 
 代入
 
-$$  
-X=\mathcal A x_k+\mathcal B U  
+$$
+X=\mathcal A x_k+\mathcal B U
 $$
 
 得到
 
-$$  
-J=(\mathcal A x_k+\mathcal B U-X_{ref})^T  
-\bar Q(\mathcal A x_k+\mathcal B U-X_{ref})+U^T\bar R U  
+$$
+J=(\mathcal A x_k+\mathcal B U-X_{ref})^T
+\bar Q(\mathcal A x_k+\mathcal B U-X_{ref})+U^T\bar R U
 $$
 
 展开并去掉与 $U$ 无关的常数项：
 
-$$  
-J=U^T(\mathcal B^T\bar Q\mathcal B+\bar R)U  
-+2(\mathcal A x_k-X_{ref})^T\bar Q\mathcal B U+\text{常数}  
+$$
+J=U^T(\mathcal B^T\bar Q\mathcal B+\bar R)U
++2(\mathcal A x_k-X_{ref})^T\bar Q\mathcal B U+\text{常数}
 $$
 
 标准 QP 通常写成
 
-$$  
-\min_U\quad \frac12U^THU+f^TU  
+$$
+\min_U\quad \frac12U^THU+f^TU
 $$
 
 因此可取
 
-$$  
-H=2(\mathcal B^T\bar Q\mathcal B+\bar R)  
+$$
+H=2(\mathcal B^T\bar Q\mathcal B+\bar R)
 $$
 
-$$  
-f=2\mathcal B^T\bar Q(\mathcal A x_k-X_{ref})  
+$$
+f=2\mathcal B^T\bar Q(\mathcal A x_k-X_{ref})
 $$
 
 不同求解器对前面的 $\frac12$ 定义可能不同，使用前必须检查接口文档。
@@ -387,24 +388,24 @@ $$
 
 执行器幅值限制：
 
-$$  
-u_{min}\le u_{k+i|k}\le u_{max}  
+$$
+u_{min}\le u_{k+i|k}\le u_{max}
 $$
 
 输入变化率限制：
 
-$$  
-\Delta u_{min}\le u_{k+i|k}-u_{k+i-1|k}\le\Delta u_{max}  
+$$
+\Delta u_{min}\le u_{k+i|k}-u_{k+i-1|k}\le\Delta u_{max}
 $$
 
 ### 8.2 状态和输出约束
 
-$$  
-x_{min}\le x_{k+i|k}\le x_{max}  
+$$
+x_{min}\le x_{k+i|k}\le x_{max}
 $$
 
-$$  
-y_{min}\le y_{k+i|k}\le y_{max}  
+$$
+y_{min}\le y_{k+i|k}\le y_{max}
 $$
 
 对机器人可以分别表示：
@@ -422,17 +423,17 @@ $$
 
 将 $X=\mathcal A x_k+\mathcal B U$ 代入状态约束，就能整理为
 
-$$  
-GU\le h+Ex_k  
+$$
+GU\le h+Ex_k
 $$
 
 于是完整优化问题为
 
-$$  
-\begin{aligned}  
-\min_U\quad &\frac12U^THU+f^TU\  
-\text{s.t.}\quad &GU\le h+Ex_k  
-\end{aligned}  
+$$
+\begin{aligned}
+\min_U\quad &\frac12U^THU+f^TU\\
+\text{s.t.}\quad &GU\le h+Ex_k
+\end{aligned}
 $$
 
 
@@ -443,14 +444,14 @@ $$
 
 **软约束**允许短时违反，但要引入松弛变量 $\epsilon\ge0$：
 
-$$  
-y\le y_{max}+\epsilon  
+$$
+y\le y_{max}+\epsilon
 $$
 
 并在代价中加入
 
-$$  
-\rho_1\epsilon+\rho_2\epsilon^2  
+$$
+\rho_1\epsilon+\rho_2\epsilon^2
 $$
 
 软约束可降低“无可行解”的风险。安全极限一般仍设为硬约束，舒适性、普通跟踪边界可以设为软约束。
@@ -460,16 +461,16 @@ $$
 
 在时刻 $k$，优化器算出
 
-$$  
-U^_=\begin{bmatrix}  
-u^{k|k}&u^*_{k+1|k}&\cdots&u^*_{k+N-1|k}  
-\end{bmatrix}^T  
+$$
+U^*=\begin{bmatrix}
+u^*_{k|k}&u^*_{k+1|k}&\cdots&u^*_{k+N-1|k}
+\end{bmatrix}^T
 $$
 
 但控制器只执行第一项：
 
-$$  
-u_k=u^*_{k|k}  
+$$
+u_k=u^*_{k|k}
 $$
 
 到 $k+1$ 时刻重新测量或估计 $x_{k+1}$，再求一次新的最优序列。
@@ -551,12 +552,12 @@ MPC 通常需要 $x_k$，但传感器不一定能测到全部状态。例如只�
 
 控制器使用的是 $\hat x_k$：
 
-$$  
-x_{k+1}=Ax_k+Bu_k+w_k  
+$$
+x_{k+1}=Ax_k+Bu_k+w_k
 $$
 
-$$  
-y_k=Cx_k+v_k  
+$$
+y_k=Cx_k+v_k
 $$
 
 其中 $w_k$ 是过程噪声，$v_k$ 是测量噪声。
@@ -569,24 +570,24 @@ $$
 
 一种方法是增加积分状态：
 
-$$  
-z_{k+1}=z_k+(r_k-y_k)  
+$$
+z_{k+1}=z_k+(r_k-y_k)
 $$
 
 将增广状态定义为
 
-$$  
-x_k^a=\begin{bmatrix}x_k\z_k\end{bmatrix}  
+$$
+x_k^a=\begin{bmatrix}x_k\\z_k\end{bmatrix}
 $$
 
 另一种方法是加入常值扰动模型：
 
-$$  
-x_{k+1}=Ax_k+Bu_k+B_dd_k  
+$$
+x_{k+1}=Ax_k+Bu_k+B_dd_k
 $$
 
-$$  
-d_{k+1}=d_k  
+$$
+d_{k+1}=d_k
 $$
 
 通过观测器估计 $d_k$，再让 MPC 补偿它。这类方法称为无偏差 MPC（offset-free MPC）。
@@ -604,8 +605,8 @@ $$
 
 使用
 
-$$  
-x_{k+1}=f(x_k,u_k)  
+$$
+x_{k+1}=f(x_k,u_k)
 $$
 
 能够描述复杂非线性，但在线求解的是非线性规划，计算量更大，并且更依赖初值。
@@ -614,8 +615,8 @@ $$
 
 每个周期在当前轨迹附近线性化：
 
-$$  
-\delta x_{k+1}=A_k\delta x_k+B_k\delta u_k  
+$$
+\delta x_{k+1}=A_k\delta x_k+B_k\delta u_k
 $$
 
 它位于固定线性 MPC 与 NMPC 之间，自动驾驶轨迹跟踪中很常见。
@@ -628,8 +629,8 @@ $$
 
 将不确定性写成概率分布，并使用机会约束，例如：
 
-$$  
-\Pr(x_k\le x_{max})\ge0.99  
+$$
+\Pr(x_k\le x_{max})\ge0.99
 $$
 
 适用于允许小概率违约且具有可靠统计模型的场景。
@@ -708,16 +709,16 @@ print("本周期控制量:", u_now)
 
 对第 $i$ 个关节，可使用简化状态：
 
-$$  
-x_i=\begin{bmatrix}\theta_i\\dot\theta_i\end{bmatrix}  
+$$
+x_i=\begin{bmatrix}\theta_i\\\dot\theta_i\end{bmatrix}
 $$
 
 八个关节堆叠为
 
-$$  
-x=\begin{bmatrix}  
-\theta_1&\dot\theta_1&\theta_2&\dot\theta_2&\cdots&\theta_8&\dot\theta_8  
-\end{bmatrix}^T  
+$$
+x=\begin{bmatrix}
+\theta_1&\dot\theta_1&\theta_2&\dot\theta_2&\cdots&\theta_8&\dot\theta_8
+\end{bmatrix}^T
 $$
 
 如果舵机接口只能接收目标角度，而不能直接接收电流或力矩，则外层 MPC 的输入可定义为：
@@ -733,8 +734,8 @@ $$
 
 蛇形机器人的基础参考角可写成
 
-$$  
-\theta_i^{ref}(t)=A\sin(\omega t+i\phi)+b  
+$$
+\theta_i^{ref}(t)=A\sin(\omega t+i\phi)+b
 $$
 
 - $A$：摆动幅值；
@@ -759,6 +760,5 @@ MPC 不是一定要替代行波生成器。更清晰的分层方式是：
 
 
 # 扩展：
-[[投影梯度法]]】
-[[【MPC反向传播]]】
-
+[[投影梯度法]]
+[[【MPC反向传播】]]

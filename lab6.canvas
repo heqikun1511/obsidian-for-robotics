@@ -1,0 +1,22 @@
+{
+	"nodes":[
+		{"id":"7e7a6f62e574296c","type":"file","file":"lab6图片导出/Pasted image 20261126215924.png","x":-420,"y":-60,"width":400,"height":136},
+		{"id":"01fa08993daafddb","type":"file","file":"lab6图片导出/Pasted image 20261126215954.png","x":-420,"y":160,"width":400,"height":355},
+		{"id":"fac8a7b31c298d28","type":"file","file":"lab6图片导出/Pasted image 20261126220018.png","x":-420,"y":660,"width":400,"height":157},
+		{"id":"3bc605894959d2a4","type":"file","file":"lab6图片导出/Pasted image 20261126220416.png","x":-420,"y":940,"width":400,"height":221},
+		{"id":"d886e2fef29397b0","type":"file","file":"lab6图片导出/Pasted image 20261126220439.png","x":-440,"y":1220,"width":400,"height":180},
+		{"id":"3336b9643b772ed7","type":"file","file":"lab6图片导出/Pasted image 20261126220524.png","x":-460,"y":1500,"width":400,"height":205},
+		{"id":"d5152b4819fe7890","type":"file","file":"lab6图片导出/Pasted image 20261126220614.png","x":-460,"y":1760,"width":400,"height":284},
+		{"id":"b5bfc82aeaf227f7","type":"file","file":"lab6图片导出/Pasted image 20261126220626.png","x":-460,"y":2100,"width":400,"height":281},
+		{"id":"433eed60e4a797c8","type":"file","file":"lab6图片导出/Pasted image 20261126220651.png","x":-460,"y":2500,"width":400,"height":118},
+		{"id":"aad85d6a07e7d917","type":"file","file":"lab6图片导出/Pasted image 20261126220905.png","x":-460,"y":2960,"width":400,"height":297},
+		{"id":"717683aa4fd33aca","type":"file","file":"lab6图片导出/Pasted image 20261126220947.png","x":-460,"y":3340,"width":400,"height":350},
+		{"id":"21d7a14f2dc7c948","type":"file","file":"lab6图片导出/Pasted image 20261126221004.png","x":-500,"y":3800,"width":396,"height":400},
+		{"id":"9cab1e9290243460","type":"file","file":"lab6图片导出/Pasted image 20261126221032.png","x":-502,"y":4240,"width":400,"height":357},
+		{"id":"7f6592eeedb4eb23","type":"file","file":"lab6图片导出/Pasted image 20261126221050.png","x":-502,"y":4660,"width":359,"height":400},
+		{"id":"009fc0d3a51cca8e","type":"file","file":"lab6图片导出/Pasted image 20261126221103.png","x":-502,"y":5160,"width":400,"height":273},
+		{"id":"4d3dab492255d3d9","type":"file","file":"lab6图片导出/Pasted image 20261126221113.png","x":-600,"y":5580,"width":400,"height":313},
+		{"id":"6b5cbf59297d6a9e","type":"file","file":"lab6图片导出/Pasted image 20261126215654.png","x":-440,"y":-240,"width":400,"height":124}
+	],
+	"edges":[]
+}

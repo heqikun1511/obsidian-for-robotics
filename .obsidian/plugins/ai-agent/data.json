@@ -1,0 +1,20 @@
+{
+  "provider": "openai",
+  "model": "deepseek-flash",
+  "modelSupportsImages": true,
+  "googleApiKey": "",
+  "anthropicApiKey": "",
+  "openaiApiKey": "sk-3b0ca4826df64b4f8e1a934926fbf741",
+  "ollamaBaseUrl": "http://localhost:11434",
+  "baseUrl": "https://api.deepseek.com",
+  "temperature": "Default",
+  "thinkingLevel": "Default",
+  "maxOutputTokens": "Default",
+  "rules": "【写作规范】请严格遵守以下笔记写作规范：\n\n1. 文件结构：\n- 每个笔记必须带 YAML frontmatter：tags（分类标签）和 created（创建日期，格式 YYYY-MM-DD）。\n- 顶部用 [[双链]] 关联相关笔记/主题。\n\n2. 标题层级：\n- 章用 ## 二级标题，并带数字编号，如「## 1. xxx」「## 3.2 xxx」。\n- 小节用 ###。\n\n3. 公式排版：\n- 行内公式用 $...$；独立公式用 $$...$$（独占一行）。\n- 统一用标准 LaTeX：向量/矩阵用 \\mathbf{x}、\\frac{}{}、\\sum、\\leq 等。\n- 禁止混入 \\(...\\)、\\[...\\]、$\\(...\\)$ 这类被转义破坏的写法。\n\n4. 强调与结构：\n- 重点词用 **加粗**；不用全大写或空格标点强调。\n- 每个大章节开头，用 callout 写一句「> **💡 核心总结**」概括本节。\n\n5. Callout 约定：\n- [!info] 补充说明；[!warning] 易错/权衡；[!important] 重要结论；[!note] 备注。\n\n6. 语言：\n- 中文为主，专业术语首次出现时附英文，如「雅可比矩阵 (Jacobian)」。\n- 要点用列表呈现，避免大段堆砌。",
+  "chatsFolder": "Chats",
+  "maxHistoryTurns": 2,
+  "generateChatName": true,
+  "readImages": true,
+  "reviewChanges": true,
+  "debug": false
+}

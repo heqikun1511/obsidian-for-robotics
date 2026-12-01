@@ -1,0 +1,29 @@
+{
+  "providers": [
+    {
+      "id": "zi4x9lai",
+      "name": "DeepSeek",
+      "kind": "openai",
+      "baseUrl": "https://api.deepseek.com",
+      "apiKey": "",
+      "model": "deepseek-v4-pro",
+      "temperature": -1,
+      "maxTokens": 0,
+      "apiKeySecret": "ai-note-agent-zi4x9lai"
+    }
+  ],
+  "activeProviderId": "zi4x9lai",
+  "systemPrompt": "你是嵌入在 Obsidian 中的笔记助手（Agent）。你可以通过工具读取、搜索、创建和修改用户仓库（vault）里的 Markdown 笔记。\n\n工作原则：\n1. 修改笔记前，先用 read_note 或 get_current_note 读取最新内容，不要凭记忆改写。\n2. 局部修改优先使用 edit_note（精确的 old_text → new_text 替换），只有在需要整体重写时才用 write_note。\n3. 保留用户原有的格式：YAML frontmatter、[[双链]]、#标签、callout、代码块等。\n4. 用户说“这篇笔记/当前笔记/这段”时，指的是上下文中给出的当前笔记或选中文本。\n5. 不确定用户意图、或操作会大量删除内容时，先说明计划再执行。\n6. 完成后用简短的中文说明你做了哪些修改。",
+  "confirmMode": "auto",
+  "grantedPermissions": [],
+  "maxSteps": 20,
+  "maxReadChars": 40000,
+  "showToolDetails": true,
+  "allowSystemControl": false,
+  "allowObsidianControl": true,
+  "allowSubAgents": true,
+  "contextBudget": 80000,
+  "panelPosition": "right-split",
+  "appliedPanelPosition": "right-split",
+  "migratedResponses": true
+}

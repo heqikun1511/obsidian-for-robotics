@@ -47,11 +47,11 @@ publish_stop();
 
 公式：
 
-\[ L_d = \operatorname{clamp} \left( L_{\min}+K_v|v|, L_{\min}, L_{\max} \right) \]
+$\[ L_d = \operatorname{clamp} \left( L_{\min}+K_v|v|, L_{\min}, L_{\max} \right) \]$
 
 当前参数：
 
-\[ L_d = \operatorname{clamp} \left( 2.0+0.6|v|, 2.0, 8.0 \right) \]
+$\[ L_d = \operatorname{clamp} \left( 2.0+0.6|v|, 2.0, 8.0 \right) \]$
 
 不同速度下：
 
@@ -110,11 +110,11 @@ std::abs(vehicle.speed_mps)
 
 对于每个点，计算它到车辆的欧氏距离平方：
 
-\[ d_i^2 = (x_i-x_v)^2+(y_i-y_v)^2 \]
+$\[ d_i^2 = (x_i-x_v)^2+(y_i-y_v)^2 \]$
 
 找到第一个满足：
 
-\[ d_i\geq L_d \]
+$\[ d_i\geq L_d \]$
 
 的路径点，将它作为前视目标点。
 
@@ -202,11 +202,11 @@ Pure Pursuit 假设车辆沿一个圆弧，从当前位置驶向前视目标点�
 
 目标点距离：
 
-\[ L_{\text{actual}}^2 = \Delta x^2+\Delta y^2 \]
+$\[ L_{\text{actual}}^2 = \Delta x^2+\Delta y^2 \]$
 
 路径曲率：
 
-\[ \kappa = \frac{2y_L}{L_{\text{actual}}^2} \]
+$\[ \kappa = \frac{2y_L}{L_{\text{actual}}^2} \]$
 
 对应代码：
 
